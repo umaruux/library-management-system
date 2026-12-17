@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+        <h1>Library Management System</h1>
+    <p class="lead">Manage books, members, and borrowing records in one place. A clean, database-backed web app for managing catalog, members, and lending operations.</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('login') }}">Log in</a>
+      <a class="btn btn-ghost" href="{{ url_for('register') }}">Create account</a>
+    </div>
+    <p class="muted small mt">Demo admin: <code>admin@library.com</code> / <code>admin123</code> &nbsp;|&nbsp; Demo user: <code>user@library.com</code> / <code>user123</code></p>
+  </div>
+  <div class="hero-card">
+    <h3>At a glance</h3>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-num">{{ stats.books }}</div><div class="stat-label">Books</div></div>
+      <div class="stat"><div class="stat-num">{{ stats.users }}</div><div class="stat-label">Users</div></div>
+      <div class="stat"><div class="stat-num">{{ stats.loans }}</div><div class="stat-label">Issued now</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Book catalog</h3>
+    <p class="muted">Add, edit, search, and categorize books with real-time availability tracking.</p>
+  </div>
+  <div class="feature">
+    <h3>Issue & return</h3>
+    <p class="muted">Record loans, due dates, and returns with automatic copy-count updates.</p>
+  </div>
+  <div class="feature">
+    <h3>Roles & security</h3>
+    <p class="muted">Admin and user portals with hashed passwords and session-based auth.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Categories</h1>
+    <p class="muted">Organize books by category.</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Add category</h3>
+    <form method="post" class="form">
+      <label>Name <input type="text" name="name" required></label>
+      <label>Description <input type="text" name="description"></label>
+      <button class="btn" type="submit">Add category</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Existing categories</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Books</th><th></th></tr></thead>
+        <tbody>
+        {% for c in categories %}
+          <tr>
+            <td><strong>{{ c.name }}</strong><div class="muted small">{{ c.description }}</div></td>
+            <td>{{ c.book_count }}</td>
+            <td>
+              <form method="post" action="{{ url_for('category_delete', cat_id=c.id) }}" onsubmit="return confirm('Delete category?');">
+                <button class="btn btn-small btn-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="3" class="muted">No categories.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

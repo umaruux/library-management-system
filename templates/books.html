@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Books</h1>
+    <p class="muted">Browse and manage the catalog.</p>
+  </div>
+  {% if me['role'] == 'admin' %}
+    <a class="btn" href="{{ url_for('book_new') }}">+ Add book</a>
+  {% endif %}
+</div>
+
+<div class="card">
+  <form class="filters" method="get">
+    <input type="text" name="q" placeholder="Search title, author, ISBN" value="{{ q }}">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c.id }}" {% if category_id and category_id|int == c.id %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">Search</button>
+    <a class="btn btn-ghost" href="{{ url_for('books') }}">Clear</a>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>ISBN</th><th>Available</th>{% if me['role']=='admin' %}<th>Actions</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for b in books %}
+        <tr>
+          <td><strong>{{ b.title }}</strong></td>
+          <td>{{ b.author }}</td>
+          <td>{{ b.category_name or '-' }}</td>
+          <td class="muted small">{{ b.isbn or '-' }}</td>
+          <td>
+            {% if b.available_copies > 0 %}
+              <span class="badge badge-available">{{ b.available_copies }} / {{ b.total_copies }}</span>
+            {% else %}
+              <span class="badge badge-out">0 / {{ b.total_copies }}</span>
+            {% endif %}
+          </td>
+          {% if me['role']=='admin' %}
+          <td class="row-actions">
+            <a class="btn btn-small btn-ghost" href="{{ url_for('book_edit', book_id=b.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('book_delete', book_id=b.id) }}" onsubmit="return confirm('Delete this book?');" style="display:inline">
+              <button class="btn btn-small btn-danger" type="submit">Delete</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="muted">No books found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

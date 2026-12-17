@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Admin dashboard</h1>
+    <p class="muted">Overview of the library.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('loan_issue') }}">Issue a book</a>
+    <a class="btn btn-ghost" href="{{ url_for('book_new') }}">Add book</a>
+  </div>
+</div>
+
+<div class="stat-grid stat-grid-4">
+  <div class="stat card"><div class="stat-num">{{ stats.books }}</div><div class="stat-label">Total books</div></div>
+  <div class="stat card"><div class="stat-num">{{ stats.members }}</div><div class="stat-label">Members</div></div>
+  <div class="stat card"><div class="stat-num">{{ stats.issued }}</div><div class="stat-label">Issued loans</div></div>
+  <div class="stat card"><div class="stat-num">{{ stats.overdue }}</div><div class="stat-label">Overdue</div></div>
+</div>
+
+<div class="card mt">
+  <div class="card-head"><h3>Recent loans</h3><a class="small" href="{{ url_for('loans') }}">View all</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Member</th><th>Book</th><th>Issued</th><th>Due</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for l in recent_loans %}
+        <tr>
+          <td>{{ l.id }}</td>
+          <td>{{ l.user_name }}</td>
+          <td>{{ l.book_title }}</td>
+          <td>{{ l.issue_date }}</td>
+          <td>{{ l.due_date }}</td>
+          <td><span class="badge badge-{{ l.status }}">{{ l.status }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="muted">No loans yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
