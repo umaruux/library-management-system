@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Members</h1>
+    <p class="muted">Registered users.</p>
+  </div>
+</div>
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Issued now</th><th>Joined</th></tr></thead>
+      <tbody>
+      {% for m in members %}
+        <tr>
+          <td>{{ m.name }}</td>
+          <td>{{ m.email }}</td>
+          <td><span class="badge">{{ m.role }}</span></td>
+          <td>{{ m.issued_count }}</td>
+          <td class="muted small">{{ m.created_at[:10] }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="muted">No members.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

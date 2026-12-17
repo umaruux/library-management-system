@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Issue a book</h1>
+    <p class="muted">Create a new loan record.</p>
+  </div>
+  <a class="btn btn-ghost" href="{{ url_for('loans') }}">Back</a>
+</div>
+<div class="card form-card">
+  <form method="post" class="form">
+    <label>Member
+      <select name="user_id" required>
+        <option value="">-- Select member --</option>
+        {% for u in users %}
+          <option value="{{ u.id }}">{{ u.name }} ({{ u.email }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Book (available only)
+      <select name="book_id" required>
+        <option value="">-- Select book --</option>
+        {% for b in books %}
+          <option value="{{ b.id }}">{{ b.title }} — {{ b.author }} ({{ b.available_copies }} available)</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Due date <input type="date" name="due_date" value="{{ default_due }}" required></label>
+    <label>Notes (optional) <input type="text" name="notes" placeholder="Optional note"></label>
+    <button class="btn" type="submit">Issue book</button>
+  </form>
+</div>
+{% endblock %}

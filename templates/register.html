@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <h2>Create account</h2>
+    <p class="muted">Register as a library member.</p>
+    <form method="post" class="form">
+      <label>Full name <input type="text" name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Password <input type="password" name="password" minlength="6" required></label>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+    <p class="muted small mt">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+</div>
+{% endblock %}

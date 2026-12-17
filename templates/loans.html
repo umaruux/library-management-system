@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Loans</h1>
+    <p class="muted">{% if me['role']=='admin' %}All borrowing records.{% else %}Your borrowing records.{% endif %}</p>
+  </div>
+  {% if me['role'] == 'admin' %}
+    <a class="btn" href="{{ url_for('loan_issue') }}">+ Issue book</a>
+  {% endif %}
+</div>
+
+<div class="card">
+  <form class="filters" method="get">
+    <select name="status">
+      <option value="">All statuses</option>
+      <option value="issued" {% if status=='issued' %}selected{% endif %}>Issued</option>
+      <option value="returned" {% if status=='returned' %}selected{% endif %}>Returned</option>
+    </select>
+    <button class="btn" type="submit">Filter</button>
+    <a class="btn btn-ghost" href="{{ url_for('loans') }}">Clear</a>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th>{% if me['role']=='admin' %}<th>Member</th>{% endif %}<th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th>{% if me['role']=='admin' %}<th>Action</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for l in loans %}
+        <tr>
+          <td>{{ l.id }}</td>
+          {% if me['role']=='admin' %}<td>{{ l.user_name }}<div class="muted small">{{ l.user_email }}</div></td>{% endif %}
+          <td>{{ l.book_title }}<div class="muted small">{{ l.book_author }}</div></td>
+          <td>{{ l.issue_date }}</td>
+          <td>{{ l.due_date }}</td>
+          <td>{{ l.return_date or '-' }}</td>
+          <td><span class="badge badge-{{ l.status }}">{{ l.status }}</span></td>
+          {% if me['role']=='admin' %}
+          <td>
+            {% if l.status == 'issued' %}
+              <form method="post" action="{{ url_for('loan_return', loan_id=l.id) }}">
+                <button class="btn btn-small" type="submit">Mark returned</button>
+              </form>
+            {% else %}
+              <span class="muted small">-</span>
+            {% endif %}
+          </td>
+          {% endif %}
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="muted">No loan records.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
